@@ -1,20 +1,25 @@
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
-const links = Array.from(navigation.querySelectorAll('a'));
+const dropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
 function setOpen(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   navigation.classList.toggle('open', open);
 }
-function selectLink(hash) {
-  links.forEach(link => {
-    const active = link.getAttribute('href') === hash;
-    link.classList.toggle('current', active);
-    if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
-  });
-}
 menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
-links.forEach(link => link.addEventListener('click', () => {setOpen(false);selectLink(link.getAttribute('href'));}));
-document.addEventListener('keydown', event => {if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){setOpen(false);menu.focus();}});
-window.addEventListener('hashchange', () => selectLink(location.hash || '#home'));
-selectLink(location.hash || '#home');
+dropdowns.forEach(drop => drop.addEventListener('toggle', () => {
+  if (drop.open) dropdowns.forEach(other => { if (other !== drop) other.open = false; });
+}));
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  setOpen(false);
+  dropdowns.forEach(drop => { drop.open = false; });
+}));
+document.addEventListener('click', event => {
+  if (!navigation.contains(event.target)) dropdowns.forEach(drop => { drop.open = false; });
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const openDropdown = dropdowns.find(drop => drop.open);
+  if (openDropdown) { openDropdown.open = false; openDropdown.querySelector('summary').focus(); }
+  else if (menu.getAttribute('aria-expanded') === 'true') { setOpen(false); menu.focus(); }
+});
