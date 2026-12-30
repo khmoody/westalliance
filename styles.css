@@ -45,3 +45,17 @@
 .nav-dropdown summary:hover::before, .nav-dropdown summary:focus-visible::before, .nav-dropdown[open] summary::before { width: 100%; }
 @media (max-width:720px) { .nav-link, .nav-dropdown summary { width: fit-content; } }
 @media (prefers-reduced-motion:reduce) { .nav-dropdown summary::before { transition: none; } }
+
+/* Centered page titles */
+.page-banner { text-align: center; }
+.title-ornament { display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 2.5vw, 1.5rem); width: fit-content; max-width: 100%; margin: 0 auto; padding-bottom: 1.1rem; border-bottom: 3px solid var(--wine); }
+.title-ornament h1 { min-width: 0; text-align: center; }
+.title-diamond { color: var(--gold); font-size: clamp(.65rem, 1.5vw, 1rem); line-height: 1; flex: none; }
+.hero-copy { margin: 0 auto; text-align: center; }
+.hero-kicker, .hero-foot { align-items: center; justify-content: center; }
+.hero .title-ornament { margin: 1.6rem auto 2.15rem; }
+.hero .title-ornament h1 { margin: 0; }
+@media (max-width:720px) {
+  .hero .title-ornament { margin: 1.6rem auto 2rem; }
+  .hero .title-ornament h1 { font-size: clamp(2.8rem, 11vw, 5rem); }
+}
