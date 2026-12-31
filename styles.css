@@ -87,7 +87,7 @@
 }
 
 /* Septentrion banner typography */
-.septentrion-banner { min-height: 190px; display: flex; align-items: center; justify-content: center; padding: 1.5rem 0; }
+.septentrion-banner { background: var(--navy) url('sept-banner.png') center center / cover no-repeat; min-height: 190px; display: flex; align-items: center; justify-content: center; padding: 1.5rem 0; }
 .septentrion-banner h1 { font-family: "guyot-headline", Georgia, serif; font-weight: 300; letter-spacing: 0; }
 .septentrion-prefix { display: block; font-size: 18pt; font-style: italic; font-weight: 300; line-height: 1.1; text-transform: uppercase; }
 .septentrion-name { display: block; font-size: clamp(2.5rem, 5vw, 4.5rem); font-style: normal; font-weight: 300; font-variant-caps: small-caps; line-height: 1.05; }
