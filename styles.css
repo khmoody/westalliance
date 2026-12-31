@@ -59,3 +59,18 @@
   .hero .title-ornament { margin: 1.6rem auto 2rem; }
   .hero .title-ornament h1 { font-size: clamp(2.8rem, 11vw, 5rem); }
 }
+
+/* Guyot typography and section headings */
+:root { --serif: "guyot-headline", Georgia, serif; --sans: "guyot-text", Georgia, serif; }
+.section-title { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 2vw, 1.25rem); width: fit-content; max-width: 100%; margin: 0 auto; padding-bottom: .7rem; border-bottom: .25pt solid var(--navy); text-align: center; }
+.section-title h2 { min-width: 0; text-align: center; }
+.section-diamond { color: var(--gold); font-size: .75rem; line-height: 1; flex: none; }
+.section-placeholder { max-width: 38rem; margin: .85rem auto 0; text-align: center; font: 400 .9rem/1.65 var(--sans); color: var(--muted); }
+.page-section { text-align: center; }
+.about-layout, .pub-layout, .contact-layout { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
+.about-layout .eyebrow, .section-heading .eyebrow, .pub-layout .eyebrow, .contact-layout .eyebrow { justify-content: center; }
+.about-text { padding-top: 0; }
+.section-heading { margin-left: auto; margin-right: auto; text-align: center; }
+.publication-note { justify-content: center; text-align: left; }
+.contact .section-title { border-color: #a9c1ff; }
+.contact .section-placeholder { color: var(--cream); }
